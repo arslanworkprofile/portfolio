@@ -1,0 +1,179 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <% if(data.profile.available) { %>
+          <span class="available-dot">Available for Work</span>
+          <% } else { %>
+          Currently Busy
+          <% } %>
+        </div>
+        <h1 class="hero-name">
+          <span class="line">Hi, I'm</span>
+          <span class="line highlight"><%= data.profile.name %></span>
+        </h1>
+        <p class="hero-title"><span id="typed-text"></span><span style="color:var(--accent)">|</span></p>
+        <p class="hero-desc"><%= data.profile.bio %></p>
+        <div class="hero-actions">
+          <a href="/projects" class="btn-primary"><span><i class="fas fa-rocket"></i></span><span>View My Work</span></a>
+          <a href="/contact" class="btn-outline"><i class="fas fa-envelope"></i> Get In Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num" data-target="<%= parseInt(data.profile.yearsExperience) %>" data-suffix="+"><%= data.profile.yearsExperience %></div>
+            <div class="stat-label">Years Exp.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="<%= parseInt(data.profile.projectsCompleted) %>" data-suffix="+"><%= data.profile.projectsCompleted %></div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="<%= parseInt(data.profile.happyClients) %>" data-suffix="+"><%= data.profile.happyClients %></div>
+            <div class="stat-label">Clients</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Card -->
+      <div class="hero-visual">
+        <div style="position:relative;">
+          <div class="hero-card-3d">
+            <div class="hero-card-inner">
+              <div class="hero-card-face">
+                <div class="avatar-ring">
+                  <div class="avatar-inner"><%= data.profile.name.split(' ').map(w=>w[0]).join('') %></div>
+                </div>
+                <div class="card-name"><%= data.profile.name %></div>
+                <div class="card-role"><%= data.profile.subtitle %></div>
+                <div class="card-tech-pills">
+                  <% data.skills.slice(0,5).forEach(s => { %>
+                    <span class="tech-pill"><%= s.name %></span>
+                  <% }) %>
+                </div>
+                <div class="card-divider"></div>
+                <div class="card-contact">
+                  <div class="contact-row"><i class="fas fa-envelope"></i><%= data.profile.email %></div>
+                  <div class="contact-row"><i class="fas fa-phone"></i><%= data.profile.phone %></div>
+                  <div class="contact-row"><i class="fas fa-map-marker-alt"></i><%= data.profile.location %></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-badge top-right">
+            <i class="fab fa-react"></i> MERN Stack
+          </div>
+          <div class="floating-badge bottom-left">
+            <i class="fab fa-wordpress"></i> WordPress
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Preview -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">What I Do</div>
+      <h2 class="section-title">My <span>Services</span></h2>
+      <p class="section-desc">End-to-end web development solutions tailored to your needs.</p>
+    </div>
+    <div class="services-grid">
+      <% data.services.forEach((service, i) => { %>
+      <div class="service-card reveal" style="transition-delay: <%= i * 100 %>ms">
+        <div class="service-icon"><i class="<%= service.icon %>"></i></div>
+        <h3 class="service-title"><%= service.title %></h3>
+        <p class="service-desc"><%= service.description %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Projects -->
+<section class="section" style="background: linear-gradient(180deg, transparent 0%, rgba(124,58,237,0.03) 50%, transparent 100%);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+    </div>
+    <div class="projects-grid">
+      <% data.projects.filter(p => p.featured).forEach((project, i) => { %>
+      <div class="project-card reveal" data-category="<%= project.category %>" style="transition-delay: <%= i * 120 %>ms">
+        <div class="project-img">
+          <% if(project.image) { %><img src="<%= project.image %>" alt="<%= project.title %>" style="width:100%;height:100%;object-fit:cover;">
+          <% } else { %><i class="fas fa-laptop-code" style="color:var(--accent);opacity:0.4;"></i><% } %>
+          <% if(project.featured) { %><span class="project-featured-badge">⭐ Featured</span><% } %>
+        </div>
+        <div class="project-body">
+          <div class="project-cat"><%= project.category %></div>
+          <h3 class="project-title"><%= project.title %></h3>
+          <p class="project-desc"><%= project.description %></p>
+          <div class="project-tech">
+            <% project.tech.forEach(t => { %><span><%= t %></span><% }) %>
+          </div>
+          <div class="project-links">
+            <a href="<%= project.liveLink || '#' %>" target="_blank" class="project-link live"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="<%= project.githubLink || '#' %>" target="_blank" class="project-link code"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+      <a href="/projects" class="btn-outline"><i class="fas fa-th-large"></i> View All Projects</a>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Preview -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Expertise</div>
+      <h2 class="section-title">Technical <span>Skills</span></h2>
+    </div>
+    <div class="skills-grid">
+      <% data.skills.slice(0, 6).forEach((skill, i) => { %>
+      <div class="skill-card reveal" style="transition-delay: <%= i * 80 %>ms">
+        <div class="skill-header">
+          <div class="skill-icon" style="color:<%= skill.color %>"><i class="<%= skill.icon %>"></i></div>
+          <div>
+            <div class="skill-name"><%= skill.name %></div>
+            <div class="skill-cat"><%= skill.category %></div>
+          </div>
+        </div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-level="<%= skill.level %>"></div>
+        </div>
+        <div class="skill-level"><span>Proficiency</span><span><%= skill.level %>%</span></div>
+      </div>
+      <% }) %>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="/skills" class="btn-outline"><i class="fas fa-code"></i> See All Skills</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding: 80px 0;">
+  <div class="container">
+    <div style="background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%); border: 1px solid var(--border); border-radius: 24px; padding: 64px; text-align: center; position: relative; overflow: hidden;" class="reveal">
+      <div style="position:absolute; top:-100px; right:-100px; width:300px; height:300px; background: radial-gradient(circle, rgba(0,245,212,0.08) 0%, transparent 70%); pointer-events:none;"></div>
+      <h2 style="font-family:var(--font-display); font-size:clamp(1.8rem,4vw,3rem); font-weight:700; letter-spacing:-0.03em; margin-bottom:16px;">Ready to work <span style="color:var(--accent)">together</span>?</h2>
+      <p style="color:var(--text-muted); max-width:500px; margin: 0 auto 32px; line-height:1.8;">Let's build something amazing. I'm available for freelance projects, full-time roles, and collaborations.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="/contact" class="btn-primary"><span><i class="fas fa-paper-plane"></i></span><span>Start a Project</span></a>
+        <a href="<%= data.profile.resumeLink %>" class="btn-outline" download><i class="fas fa-download"></i> Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

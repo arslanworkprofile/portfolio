@@ -1,0 +1,151 @@
+<%- include('layout-top', { pageTitle: 'Skills' }) %>
+
+<div class="admin-header">
+  <div>
+    <div class="admin-page-title">Skills Management</div>
+    <div class="admin-page-subtitle">Add, edit or remove your technical skills</div>
+  </div>
+  <button class="btn btn-primary" onclick="openModal('addSkillModal')">
+    <i class="fas fa-plus"></i> Add Skill
+  </button>
+</div>
+
+<div class="card">
+  <div class="table-responsive"><table class="admin-table">
+    <thead>
+      <tr>
+        <th>Skill</th>
+        <th>Category</th>
+        <th>Level</th>
+        <th>Icon Class</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if(data.skills.length === 0) { %>
+      <tr><td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted);">No skills yet. Add your first skill!</td></tr>
+      <% } %>
+      <% data.skills.forEach(skill => { %>
+      <tr>
+        <td>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,245,212,0.08);display:flex;align-items:center;justify-content:center;color:<%= skill.color || 'var(--accent)' %>;">
+              <i class="<%= skill.icon %>"></i>
+            </div>
+            <span style="font-weight:600; color:var(--text);"><%= skill.name %></span>
+          </div>
+        </td>
+        <td><span class="badge badge-teal"><%= skill.category %></span></td>
+        <td>
+          <div style="display:flex; align-items:center; gap:10px; min-width:140px;">
+            <div class="level-bar" style="flex:1;"><div class="level-fill" style="width:<%= skill.level %>%"></div></div>
+            <span style="font-size:0.8rem; color:var(--accent); font-weight:600; min-width:32px;"><%= skill.level %>%</span>
+          </div>
+        </td>
+        <td style="font-family:monospace; font-size:0.78rem; color:var(--text-muted);"><%= skill.icon %></td>
+        <td>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm btn-secondary" onclick='openEditSkill(<%= JSON.stringify(skill) %>)'>
+              <i class="fas fa-edit"></i>
+            </button>
+            <form method="POST" action="/admin/skills/delete/<%= skill.id %>" onsubmit="return confirm('Delete this skill?')">
+              <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- Add Skill Modal -->
+<div class="modal-overlay" id="addSkillModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Add New Skill</span>
+      <button class="modal-close" onclick="closeModal('addSkillModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <form method="POST" action="/admin/skills/add">
+      <div class="form-group">
+        <label>Skill Name</label>
+        <input type="text" name="name" placeholder="e.g. React.js" required>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" name="category" placeholder="e.g. Frontend">
+        </div>
+        <div class="form-group">
+          <label>Level (0–100)</label>
+          <input type="number" name="level" min="0" max="100" placeholder="85" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Font Awesome Icon Class</label>
+        <input type="text" name="icon" placeholder="fab fa-react">
+        <small style="color:var(--text-muted);font-size:0.75rem;">Find icons at <a href="https://fontawesome.com/icons" target="_blank" style="color:var(--accent);">fontawesome.com</a></small>
+      </div>
+      <div class="form-group">
+        <label>Brand Color (hex)</label>
+        <input type="color" name="color" value="#00f5d4" style="height:42px; padding:4px 8px;">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('addSkillModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Skill</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Skill Modal -->
+<div class="modal-overlay" id="editSkillModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Edit Skill</span>
+      <button class="modal-close" onclick="closeModal('editSkillModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <form method="POST" id="editSkillForm">
+      <div class="form-group">
+        <label>Skill Name</label>
+        <input type="text" name="name" id="editSkillName" required>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" name="category" id="editSkillCategory">
+        </div>
+        <div class="form-group">
+          <label>Level (0–100)</label>
+          <input type="number" name="level" id="editSkillLevel" min="0" max="100" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Icon Class</label>
+        <input type="text" name="icon" id="editSkillIcon">
+      </div>
+      <div class="form-group">
+        <label>Brand Color</label>
+        <input type="color" name="color" id="editSkillColor" style="height:42px;padding:4px 8px;">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('editSkillModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openEditSkill(skill) {
+  document.getElementById('editSkillName').value = skill.name;
+  document.getElementById('editSkillCategory').value = skill.category || '';
+  document.getElementById('editSkillLevel').value = skill.level;
+  document.getElementById('editSkillIcon').value = skill.icon || '';
+  document.getElementById('editSkillColor').value = skill.color || '#00f5d4';
+  document.getElementById('editSkillForm').action = '/admin/skills/edit/' + skill.id;
+  openModal('editSkillModal');
+}
+</script>
+
+<%- include('layout-bottom') %>

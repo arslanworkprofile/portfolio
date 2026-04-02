@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' | ' : '' %>Admin Panel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<!-- Mobile Hamburger Button -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Mobile Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      Syed<span>.Arslan</span>
+      <small>Portfolio Admin</small>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a href="/admin" class="<%= currentPath === '/admin' ? 'active' : '' %>">
+        <i class="fas fa-th-large"></i> Dashboard
+      </a>
+      <a href="/admin/profile" class="<%= currentPath === '/admin/profile' ? 'active' : '' %>">
+        <i class="fas fa-user-circle"></i> Profile & Info
+      </a>
+
+      <div class="sidebar-section">Content</div>
+      <a href="/admin/skills" class="<%= currentPath === '/admin/skills' ? 'active' : '' %>">
+        <i class="fas fa-code"></i> Skills
+      </a>
+      <a href="/admin/projects" class="<%= currentPath === '/admin/projects' ? 'active' : '' %>">
+        <i class="fas fa-laptop-code"></i> Projects
+      </a>
+      <a href="/admin/services" class="<%= currentPath === '/admin/services' ? 'active' : '' %>">
+        <i class="fas fa-concierge-bell"></i> Services
+      </a>
+
+      <div class="sidebar-section">Settings</div>
+      <a href="/admin/pages" class="<%= currentPath === '/admin/pages' ? 'active' : '' %>">
+        <i class="fas fa-file-alt"></i> Pages & Nav
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/" target="_blank"><i class="fas fa-external-link-alt"></i> View Portfolio</a>
+      <a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+
+<script>
+  // Mobile sidebar toggle
+  const toggle = document.getElementById('sidebarToggle');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+
+  toggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+  });
+  // Close sidebar when a nav link is tapped on mobile
+  sidebar.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+  });
+</script>

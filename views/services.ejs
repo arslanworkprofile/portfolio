@@ -1,0 +1,52 @@
+<%- include('partials/header', { title: 'Services' }) %>
+
+<div class="page-header">
+  <div class="container">
+    <div class="section-tag">What I Offer</div>
+    <h1 class="page-header-title">My <span>Services</span></h1>
+    <p class="page-header-sub">Professional web development solutions</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="services-grid">
+      <% data.services.forEach((service, i) => { %>
+      <div class="service-card reveal" style="transition-delay:<%= i * 100 %>ms">
+        <div class="service-icon"><i class="<%= service.icon %>"></i></div>
+        <h3 class="service-title"><%= service.title %></h3>
+        <p class="service-desc"><%= service.description %></p>
+      </div>
+      <% }) %>
+    </div>
+
+    <!-- Process -->
+    <div style="margin-top:80px;">
+      <div class="section-header reveal">
+        <div class="section-tag">How I Work</div>
+        <h2 class="section-title">My <span>Process</span></h2>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:24px;">
+        <% [
+          {num:'01', title:'Discovery', desc:'Understanding your goals, audience, and project requirements.', icon:'fas fa-search'},
+          {num:'02', title:'Planning', desc:'Defining the tech stack, timeline, and architecture.', icon:'fas fa-sitemap'},
+          {num:'03', title:'Development', desc:'Writing clean, efficient, and scalable code.', icon:'fas fa-code'},
+          {num:'04', title:'Delivery', desc:'Testing, deployment, and ongoing support.', icon:'fas fa-rocket'}
+        ].forEach((step, i) => { %>
+        <div class="service-card reveal" style="transition-delay:<%= i * 100 %>ms">
+          <div style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:rgba(0,245,212,0.1); line-height:1; margin-bottom:16px;"><%= step.num %></div>
+          <div class="service-icon"><i class="<%= step.icon %>"></i></div>
+          <h3 class="service-title"><%= step.title %></h3>
+          <p class="service-desc"><%= step.desc %></p>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:64px;" class="reveal">
+      <a href="/contact" class="btn-primary"><span><i class="fas fa-paper-plane"></i></span><span>Start a Project</span></a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

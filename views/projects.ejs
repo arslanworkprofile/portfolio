@@ -1,0 +1,61 @@
+<%- include('partials/header', { title: 'Projects' }) %>
+
+<div class="page-header">
+  <div class="container">
+    <div class="section-tag">Portfolio</div>
+    <h1 class="page-header-title">My <span>Projects</span></h1>
+    <p class="page-header-sub"><%= data.projects.length %> projects built with passion</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <% const categories = ['all', ...new Set(data.projects.map(p => p.category))]; %>
+    <div class="projects-filter reveal">
+      <% categories.forEach(cat => { %>
+      <button class="filter-btn <%= cat === 'all' ? 'active' : '' %>" data-filter="<%= cat %>">
+        <%= cat === 'all' ? 'All Projects' : cat %>
+      </button>
+      <% }) %>
+    </div>
+
+    <div class="projects-grid">
+      <% data.projects.forEach((project, i) => { %>
+      <div class="project-card reveal" data-category="<%= project.category %>" style="transition-delay:<%= i * 100 %>ms">
+        <div class="project-img">
+          <% if(project.image) { %>
+            <img src="<%= project.image %>" alt="<%= project.title %>" style="width:100%;height:100%;object-fit:cover;">
+          <% } else { %>
+            <i class="fas fa-laptop-code" style="color:var(--accent);opacity:0.3;font-size:4rem;"></i>
+          <% } %>
+          <% if(project.featured) { %><span class="project-featured-badge">⭐ Featured</span><% } %>
+        </div>
+        <div class="project-body">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div class="project-cat"><%= project.category %></div>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><%= project.year %></span>
+          </div>
+          <h3 class="project-title"><%= project.title %></h3>
+          <p class="project-desc"><%= project.description %></p>
+          <div class="project-tech">
+            <% project.tech.forEach(t => { %><span><%= t %></span><% }) %>
+          </div>
+          <div class="project-links">
+            <a href="<%= project.liveLink || '#' %>" target="_blank" class="project-link live"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="<%= project.githubLink || '#' %>" target="_blank" class="project-link code"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+    <% if(data.projects.length === 0) { %>
+    <div style="text-align:center; padding:80px; color:var(--text-muted);">
+      <i class="fas fa-folder-open" style="font-size:3rem; margin-bottom:16px; opacity:0.3;"></i>
+      <p>No projects yet. Check back soon!</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

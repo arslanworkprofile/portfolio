@@ -1,0 +1,48 @@
+<%- include('partials/header', { title: 'Skills' }) %>
+
+<div class="page-header">
+  <div class="container">
+    <div class="section-tag">My Arsenal</div>
+    <h1 class="page-header-title">Technical <span>Skills</span></h1>
+    <p class="page-header-sub">Technologies I work with daily</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <!-- Group by category -->
+    <%
+      const categories = [...new Set(data.skills.map(s => s.category))];
+    %>
+    <% categories.forEach(cat => { %>
+    <div style="margin-bottom:60px;">
+      <h3 class="reveal" style="font-family:var(--font-heading); font-size:1rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:28px; display:flex; align-items:center; gap:12px;">
+        <span style="width:30px;height:1px;background:var(--accent);display:inline-block;"></span>
+        <%= cat %>
+        <span style="width:30px;height:1px;background:var(--accent);display:inline-block;"></span>
+      </h3>
+      <div class="skills-grid">
+        <% data.skills.filter(s => s.category === cat).forEach((skill, i) => { %>
+        <div class="skill-card reveal" style="transition-delay:<%= i * 80 %>ms">
+          <div class="skill-header">
+            <div class="skill-icon" style="color:<%= skill.color %>; border-color: <%= skill.color %>22; background: <%= skill.color %>15;">
+              <i class="<%= skill.icon %>"></i>
+            </div>
+            <div>
+              <div class="skill-name"><%= skill.name %></div>
+              <div class="skill-cat"><%= skill.category %></div>
+            </div>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-level="<%= skill.level %>"></div>
+          </div>
+          <div class="skill-level"><span>Proficiency</span><span><%= skill.level %>%</span></div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

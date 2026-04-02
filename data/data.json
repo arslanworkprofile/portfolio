@@ -1,0 +1,109 @@
+{
+  "profile": {
+    "name": "Syed Arslan",
+    "title": "Full Stack Web Developer",
+    "subtitle": "MERN Stack & WordPress Expert",
+    "bio": "Passionate web developer crafting digital experiences with cutting-edge technologies. I build scalable, performant web applications that make a difference.",
+    "phone": "+92 300 0000000",
+    "email": "arslan@example.com",
+    "email2": "contact@syedarslan.dev",
+    "location": "Rawalpindi, Pakistan",
+    "github": "https://github.com/syedarslan",
+    "linkedin": "https://linkedin.com/in/syedarslan",
+    "twitter": "https://twitter.com/syedarslan",
+    "resumeLink": "#",
+    "available": true,
+    "yearsExperience": "3+",
+    "projectsCompleted": "50+",
+    "happyClients": "30+"
+  },
+  "skills": [
+    { "id": "1", "name": "WordPress", "level": 95, "category": "CMS", "icon": "fab fa-wordpress", "color": "#21759B" },
+    { "id": "2", "name": "React.js", "level": 90, "category": "Frontend", "icon": "fab fa-react", "color": "#61DAFB" },
+    { "id": "3", "name": "Node.js", "level": 88, "category": "Backend", "icon": "fab fa-node-js", "color": "#339933" },
+    { "id": "4", "name": "MongoDB", "level": 85, "category": "Database", "icon": "fas fa-database", "color": "#47A248" },
+    { "id": "5", "name": "Express.js", "level": 87, "category": "Backend", "icon": "fas fa-server", "color": "#000000" },
+    { "id": "6", "name": "JavaScript", "level": 92, "category": "Language", "icon": "fab fa-js-square", "color": "#F7DF1E" },
+    { "id": "7", "name": "HTML5 & CSS3", "level": 95, "category": "Frontend", "icon": "fab fa-html5", "color": "#E34F26" },
+    { "id": "8", "name": "Git & GitHub", "level": 85, "category": "Tools", "icon": "fab fa-git-alt", "color": "#F05032" }
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "title": "E-Commerce Platform",
+      "description": "Full-stack MERN e-commerce platform with payment gateway, admin dashboard, and real-time inventory management.",
+      "longDescription": "A comprehensive e-commerce solution built with MongoDB, Express, React, and Node.js. Features include user authentication, product management, cart functionality, Stripe payment integration, and an admin dashboard for order management.",
+      "tech": ["React.js", "Node.js", "MongoDB", "Express.js", "Stripe"],
+      "category": "MERN Stack",
+      "image": "",
+      "liveLink": "#",
+      "githubLink": "#",
+      "featured": true,
+      "year": "2024"
+    },
+    {
+      "id": "2",
+      "title": "Corporate WordPress Site",
+      "description": "Custom WordPress theme development with WooCommerce integration, SEO optimization, and performance tuning.",
+      "longDescription": "Developed a fully custom WordPress theme from scratch for a corporate client. Includes WooCommerce shop, custom post types, ACF fields, multilingual support, and achieved 95+ PageSpeed score.",
+      "tech": ["WordPress", "PHP", "WooCommerce", "ACF", "GSAP"],
+      "category": "WordPress",
+      "image": "",
+      "liveLink": "#",
+      "githubLink": "#",
+      "featured": true,
+      "year": "2024"
+    },
+    {
+      "id": "3",
+      "title": "Real-Time Chat App",
+      "description": "Socket.io powered real-time chat application with rooms, direct messaging, and file sharing capabilities.",
+      "longDescription": "A real-time messaging platform built with React and Node.js using Socket.io for instant communication. Features include multiple chat rooms, user presence indicators, file sharing, and message history.",
+      "tech": ["React.js", "Socket.io", "Node.js", "MongoDB", "JWT"],
+      "category": "MERN Stack",
+      "image": "",
+      "liveLink": "#",
+      "githubLink": "#",
+      "featured": false,
+      "year": "2023"
+    }
+  ],
+  "services": [
+    {
+      "id": "1",
+      "icon": "fas fa-code",
+      "title": "MERN Stack Development",
+      "description": "Building full-stack web applications with MongoDB, Express.js, React.js, and Node.js. Scalable, fast, and modern."
+    },
+    {
+      "id": "2",
+      "icon": "fab fa-wordpress",
+      "title": "WordPress Development",
+      "description": "Custom themes, plugins, WooCommerce stores, and WordPress optimization for blazing-fast performance."
+    },
+    {
+      "id": "3",
+      "icon": "fas fa-mobile-alt",
+      "title": "Responsive Design",
+      "description": "Pixel-perfect, mobile-first designs that look stunning on every device and screen size."
+    },
+    {
+      "id": "4",
+      "icon": "fas fa-rocket",
+      "title": "Performance Optimization",
+      "description": "Speed up your existing website with advanced caching, code splitting, and performance best practices."
+    }
+  ],
+  "pages": [
+    { "id": "home", "label": "Home", "slug": "/", "visible": true },
+    { "id": "about", "label": "About", "slug": "/about", "visible": true },
+    { "id": "skills", "label": "Skills", "slug": "/skills", "visible": true },
+    { "id": "projects", "label": "Projects", "slug": "/projects", "visible": true },
+    { "id": "services", "label": "Services", "slug": "/services", "visible": true },
+    { "id": "contact", "label": "Contact", "slug": "/contact", "visible": true }
+  ],
+  "admin": {
+    "username": "admin",
+    "password": "$2a$10$YourHashedPasswordHere"
+  }
+}

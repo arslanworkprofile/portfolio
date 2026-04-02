@@ -1,0 +1,74 @@
+<%- include('partials/header', { title: 'About' }) %>
+
+<div class="page-header">
+  <div class="container">
+    <div class="section-tag">Get to know me</div>
+    <h1 class="page-header-title">About <span>Me</span></h1>
+    <p class="page-header-sub"><%= data.profile.name %> &mdash; <%= data.profile.title %></p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Left Visual -->
+      <div class="about-visual reveal">
+        <div class="about-img-card">
+          <div class="about-avatar"><div class="about-avatar-inner"><%= data.profile.name.split(' ').map(w=>w[0]).join('') %></div></div>
+          <div class="about-card-name"><%= data.profile.name %></div>
+          <div class="about-card-title"><%= data.profile.title %></div>
+          <div class="about-info-list">
+            <div class="info-row"><span class="info-label">Phone</span><span class="info-value"><a href="tel:<%= data.profile.phone %>"><%= data.profile.phone %></a></span></div>
+            <div class="info-row"><span class="info-label">Email</span><span class="info-value"><a href="mailto:<%= data.profile.email %>"><%= data.profile.email %></a></span></div>
+            <div class="info-row"><span class="info-label">Email 2</span><span class="info-value"><a href="mailto:<%= data.profile.email2 %>"><%= data.profile.email2 %></a></span></div>
+            <div class="info-row"><span class="info-label">Location</span><span class="info-value"><%= data.profile.location %></span></div>
+            <div class="info-row"><span class="info-label">Status</span><span class="info-value"><%= data.profile.available ? '🟢 Available' : '🔴 Busy' %></span></div>
+          </div>
+          <div class="social-links" style="justify-content:center; margin-top:20px;">
+            <% if(data.profile.github) { %><a href="<%= data.profile.github %>" target="_blank" class="social-link"><i class="fab fa-github"></i></a><% } %>
+            <% if(data.profile.linkedin) { %><a href="<%= data.profile.linkedin %>" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a><% } %>
+            <% if(data.profile.twitter) { %><a href="<%= data.profile.twitter %>" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a><% } %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div class="about-content">
+        <h2 class="reveal">I'm a <span>passionate</span> developer</h2>
+        <p class="reveal"><%= data.profile.bio %></p>
+        <p class="reveal">With expertise in both the <strong style="color:var(--accent)">MERN Stack</strong> and <strong style="color:var(--accent)">WordPress</strong>, I bring a versatile skill set to every project. Whether it's building a high-performance React application or crafting a stunning WordPress site, I deliver results that exceed expectations.</p>
+        <p class="reveal">I'm passionate about clean code, user experience, and staying up-to-date with the latest web technologies. Every line of code I write is crafted with care and purpose.</p>
+
+        <div class="about-highlights">
+          <div class="highlight-item reveal">
+            <i class="fas fa-rocket"></i>
+            <h4>Fast Delivery</h4>
+            <p>On-time project delivery without compromising quality.</p>
+          </div>
+          <div class="highlight-item reveal">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Secure Code</h4>
+            <p>Security-first approach in every project I build.</p>
+          </div>
+          <div class="highlight-item reveal">
+            <i class="fas fa-mobile-alt"></i>
+            <h4>Responsive</h4>
+            <p>Pixel-perfect on every device, every screen size.</p>
+          </div>
+          <div class="highlight-item reveal">
+            <i class="fas fa-headset"></i>
+            <h4>Support</h4>
+            <p>Post-launch support to keep your project running smoothly.</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px; flex-wrap:wrap;" class="reveal">
+          <a href="/contact" class="btn-primary"><span><i class="fas fa-envelope"></i></span><span>Hire Me</span></a>
+          <a href="/projects" class="btn-outline"><i class="fas fa-eye"></i> View Projects</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

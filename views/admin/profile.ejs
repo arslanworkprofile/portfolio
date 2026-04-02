@@ -1,0 +1,114 @@
+<%- include('layout-top', { pageTitle: 'Profile & Info' }) %>
+
+<div class="admin-header">
+  <div>
+    <div class="admin-page-title">Profile & Info</div>
+    <div class="admin-page-subtitle">Update your personal information and contact details</div>
+  </div>
+</div>
+
+<% if(typeof query !== 'undefined' && query.saved) { %>
+<div class="alert-success" style="margin-bottom:20px;"><i class="fas fa-check-circle"></i> Profile updated successfully!</div>
+<% } %>
+
+<form method="POST" action="/admin/profile">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+
+    <!-- Basic Info -->
+    <div class="card">
+      <div class="card-header"><span class="card-title"><i class="fas fa-user"></i> Basic Information</span></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" value="<%= data.profile.name %>" required>
+      </div>
+      <div class="form-group">
+        <label>Title / Role</label>
+        <input type="text" name="title" value="<%= data.profile.title %>">
+      </div>
+      <div class="form-group">
+        <label>Subtitle</label>
+        <input type="text" name="subtitle" value="<%= data.profile.subtitle %>">
+      </div>
+      <div class="form-group">
+        <label>Bio / About Me</label>
+        <textarea name="bio" rows="5"><%= data.profile.bio %></textarea>
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" name="location" value="<%= data.profile.location %>">
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-header"><span class="card-title"><i class="fas fa-address-book"></i> Contact Details</span></div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" name="phone" value="<%= data.profile.phone %>">
+        </div>
+        <div class="form-group">
+          <label>Primary Email</label>
+          <input type="email" name="email" value="<%= data.profile.email %>">
+        </div>
+        <div class="form-group">
+          <label>Secondary Email</label>
+          <input type="email" name="email2" value="<%= data.profile.email2 %>">
+        </div>
+        <div class="form-group">
+          <label>Resume / CV Link</label>
+          <input type="text" name="resumeLink" value="<%= data.profile.resumeLink %>">
+        </div>
+        <div class="form-group">
+          <label>Available for Work?</label>
+          <select name="available">
+            <option value="true" <%= data.profile.available ? 'selected' : '' %>>Yes - Available</option>
+            <option value="false" <%= !data.profile.available ? 'selected' : '' %>>No - Not Available</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-header"><span class="card-title"><i class="fas fa-share-alt"></i> Social Links</span></div>
+        <div class="form-group">
+          <label><i class="fab fa-github"></i> GitHub URL</label>
+          <input type="text" name="github" value="<%= data.profile.github %>">
+        </div>
+        <div class="form-group">
+          <label><i class="fab fa-linkedin"></i> LinkedIn URL</label>
+          <input type="text" name="linkedin" value="<%= data.profile.linkedin %>">
+        </div>
+        <div class="form-group">
+          <label><i class="fab fa-twitter"></i> Twitter URL</label>
+          <input type="text" name="twitter" value="<%= data.profile.twitter %>">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="card" style="margin-top:0;">
+    <div class="card-header"><span class="card-title"><i class="fas fa-chart-bar"></i> Homepage Stats</span></div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+      <div class="form-group" style="margin:0;">
+        <label>Years of Experience</label>
+        <input type="text" name="yearsExperience" value="<%= data.profile.yearsExperience %>" placeholder="e.g. 3+">
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label>Projects Completed</label>
+        <input type="text" name="projectsCompleted" value="<%= data.profile.projectsCompleted %>" placeholder="e.g. 50+">
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label>Happy Clients</label>
+        <input type="text" name="happyClients" value="<%= data.profile.happyClients %>" placeholder="e.g. 30+">
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px; display:flex; gap:12px;">
+    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save All Changes</button>
+    <a href="/admin" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+
+<%- include('layout-bottom') %>

@@ -1,0 +1,193 @@
+<%- include('layout-top', { pageTitle: 'Projects' }) %>
+
+<div class="admin-header">
+  <div>
+    <div class="admin-page-title">Projects Management</div>
+    <div class="admin-page-subtitle">Showcase your best work — <%= data.projects.length %> projects total</div>
+  </div>
+  <button class="btn btn-primary" onclick="openModal('addProjectModal')">
+    <i class="fas fa-plus"></i> Add Project
+  </button>
+</div>
+
+<div class="card">
+  <div class="table-responsive"><table class="admin-table">
+    <thead>
+      <tr>
+        <th>Project</th>
+        <th>Category</th>
+        <th>Technologies</th>
+        <th>Year</th>
+        <th>Featured</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if(data.projects.length === 0) { %>
+      <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted);">No projects yet. Add your first project!</td></tr>
+      <% } %>
+      <% data.projects.forEach(p => { %>
+      <tr>
+        <td>
+          <div style="font-weight:600;color:var(--text);"><%= p.title %></div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><%= p.description %></div>
+        </td>
+        <td><span class="badge badge-purple"><%= p.category %></span></td>
+        <td>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;max-width:200px;">
+            <% p.tech.slice(0,3).forEach(t => { %><span class="badge badge-teal"><%= t %></span><% }) %>
+            <% if(p.tech.length > 3) { %><span class="badge badge-teal">+<%= p.tech.length-3 %></span><% } %>
+          </div>
+        </td>
+        <td><%= p.year || '—' %></td>
+        <td>
+          <% if(p.featured) { %><span class="badge badge-amber">⭐ Yes</span>
+          <% } else { %><span class="badge badge-green">No</span><% } %>
+        </td>
+        <td>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-sm btn-secondary" onclick='openEditProject(<%= JSON.stringify(p).replace(/'/g, "&#39;") %>)'>
+              <i class="fas fa-edit"></i>
+            </button>
+            <form method="POST" action="/admin/projects/delete/<%= p.id %>" onsubmit="return confirm('Delete this project?')">
+              <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- Add Project Modal -->
+<div class="modal-overlay" id="addProjectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Add New Project</span>
+      <button class="modal-close" onclick="closeModal('addProjectModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <form method="POST" action="/admin/projects/add">
+      <div class="form-group">
+        <label>Project Title</label>
+        <input type="text" name="title" placeholder="My Awesome App" required>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" name="category" placeholder="e.g. MERN Stack">
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <input type="text" name="year" placeholder="2024">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Short Description</label>
+        <input type="text" name="description" placeholder="Brief project description..." required>
+      </div>
+      <div class="form-group">
+        <label>Full Description</label>
+        <textarea name="longDescription" rows="3" placeholder="Detailed description of the project..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Technologies (comma separated)</label>
+        <input type="text" name="tech" placeholder="React.js, Node.js, MongoDB">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Live Demo URL</label>
+          <input type="text" name="liveLink" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>GitHub URL</label>
+          <input type="text" name="githubLink" placeholder="https://github.com/...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" name="featured" style="width:auto;"> Mark as Featured Project
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('addProjectModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Project Modal -->
+<div class="modal-overlay" id="editProjectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Edit Project</span>
+      <button class="modal-close" onclick="closeModal('editProjectModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <form method="POST" id="editProjectForm">
+      <div class="form-group">
+        <label>Project Title</label>
+        <input type="text" name="title" id="editPTitle" required>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" name="category" id="editPCategory">
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <input type="text" name="year" id="editPYear">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Short Description</label>
+        <input type="text" name="description" id="editPDesc" required>
+      </div>
+      <div class="form-group">
+        <label>Full Description</label>
+        <textarea name="longDescription" id="editPLongDesc" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Technologies (comma separated)</label>
+        <input type="text" name="tech" id="editPTech">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Live Demo URL</label>
+          <input type="text" name="liveLink" id="editPLive">
+        </div>
+        <div class="form-group">
+          <label>GitHub URL</label>
+          <input type="text" name="githubLink" id="editPGithub">
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" name="featured" id="editPFeatured" style="width:auto;"> Mark as Featured
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('editProjectModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openEditProject(p) {
+  document.getElementById('editPTitle').value = p.title;
+  document.getElementById('editPCategory').value = p.category || '';
+  document.getElementById('editPYear').value = p.year || '';
+  document.getElementById('editPDesc').value = p.description;
+  document.getElementById('editPLongDesc').value = p.longDescription || '';
+  document.getElementById('editPTech').value = Array.isArray(p.tech) ? p.tech.join(', ') : p.tech || '';
+  document.getElementById('editPLive').value = p.liveLink || '';
+  document.getElementById('editPGithub').value = p.githubLink || '';
+  document.getElementById('editPFeatured').checked = p.featured;
+  document.getElementById('editProjectForm').action = '/admin/projects/edit/' + p.id;
+  openModal('editProjectModal');
+}
+</script>
+
+<%- include('layout-bottom') %>

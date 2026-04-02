@@ -1,0 +1,16 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo"><% const np = data.profile.name.split(' '); %><%= np[0] %><span>.<%= np[1] %></span></div>
+    <div class="social-links" style="justify-content:center; margin-bottom:20px;">
+      <% if(data.profile.github) { %><a href="<%= data.profile.github %>" target="_blank" class="social-link"><i class="fab fa-github"></i></a><% } %>
+      <% if(data.profile.linkedin) { %><a href="<%= data.profile.linkedin %>" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a><% } %>
+      <% if(data.profile.twitter) { %><a href="<%= data.profile.twitter %>" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a><% } %>
+    </div>
+    <p class="footer-text">Built with <span>♥</span> by <%= data.profile.name %> &copy; <%= new Date().getFullYear() %></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

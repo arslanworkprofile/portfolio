@@ -1,0 +1,99 @@
+<%- include('layout-top', { pageTitle: 'Dashboard' }) %>
+
+<div class="admin-header">
+  <div>
+    <div class="admin-page-title">Dashboard 👋</div>
+    <div class="admin-page-subtitle">Welcome back, <%= data.admin.username %>! Here's your portfolio overview.</div>
+  </div>
+  <a href="/" target="_blank" class="btn btn-secondary"><i class="fas fa-external-link-alt"></i> View Site</a>
+</div>
+
+<% if(typeof query !== 'undefined' && query.changed) { %>
+<div class="alert-success" style="margin-bottom:20px;"><i class="fas fa-check-circle"></i> Password updated successfully!</div>
+<% } %>
+
+<!-- Stats -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon teal"><i class="fas fa-code"></i></div>
+    <div><div class="stat-num"><%= data.skills.length %></div><div class="stat-label">Skills</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon purple"><i class="fas fa-laptop-code"></i></div>
+    <div><div class="stat-num"><%= data.projects.length %></div><div class="stat-label">Projects</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon amber"><i class="fas fa-concierge-bell"></i></div>
+    <div><div class="stat-num"><%= data.services.length %></div><div class="stat-label">Services</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green"><i class="fas fa-file-alt"></i></div>
+    <div><div class="stat-num"><%= data.pages.filter(p=>p.visible).length %></div><div class="stat-label">Active Pages</div></div>
+  </div>
+</div>
+
+<!-- Quick links -->
+<div class="card" style="margin-bottom:24px;">
+  <div class="card-header"><span class="card-title">Quick Actions</span></div>
+  <div class="quick-links">
+    <a href="/admin/profile" class="quick-link"><i class="fas fa-user-edit"></i><span>Edit Profile</span></a>
+    <a href="/admin/skills" class="quick-link"><i class="fas fa-plus-circle"></i><span>Add Skill</span></a>
+    <a href="/admin/projects" class="quick-link"><i class="fas fa-plus-circle"></i><span>Add Project</span></a>
+    <a href="/admin/services" class="quick-link"><i class="fas fa-plus-circle"></i><span>Add Service</span></a>
+    <a href="/admin/pages" class="quick-link"><i class="fas fa-file-alt"></i><span>Manage Pages</span></a>
+  </div>
+</div>
+
+<!-- Two col -->
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+  <!-- Recent Projects -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Recent Projects</span>
+      <a href="/admin/projects" class="btn btn-sm btn-secondary">View All</a>
+    </div>
+    <table class="admin-table">
+      <thead><tr><th>Project</th><th>Category</th><th>Featured</th></tr></thead>
+      <tbody>
+        <% data.projects.slice(0,5).forEach(p => { %>
+        <tr>
+          <td style="color:var(--text);font-weight:500;"><%= p.title %></td>
+          <td><span class="badge badge-purple"><%= p.category %></span></td>
+          <td><% if(p.featured) { %><span class="badge badge-amber">⭐ Yes</span><% } else { %><span class="badge badge-teal">No</span><% } %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Skills -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Top Skills</span>
+      <a href="/admin/skills" class="btn btn-sm btn-secondary">View All</a>
+    </div>
+    <% data.skills.sort((a,b) => b.level - a.level).slice(0,5).forEach(s => { %>
+    <div style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.83rem; margin-bottom:5px;">
+        <span style="font-weight:600;"><%= s.name %></span>
+        <span style="color:var(--accent);"><%= s.level %>%</span>
+      </div>
+      <div class="level-bar"><div class="level-fill" style="width:<%= s.level %>%"></div></div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- Change Password -->
+<div class="card" style="margin-top:24px;">
+  <div class="card-header"><span class="card-title"><i class="fas fa-key"></i> Change Password</span></div>
+  <form method="POST" action="/admin/change-password" style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+    <div class="form-group" style="margin:0; flex:1; min-width:200px;">
+      <label>New Password</label>
+      <input type="password" name="newPassword" placeholder="Enter new password..." required minlength="6">
+    </div>
+    <button type="submit" class="btn btn-primary">Update Password</button>
+  </form>
+</div>
+
+<%- include('layout-bottom') %>
